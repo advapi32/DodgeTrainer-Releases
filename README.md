@@ -1,8 +1,8 @@
 # Dodge Trainer
 
-A Lightning Gun duel trainer for Quake Live players. You fight a bot that strafes, dodges your beam and shoots back. After each round you can see when you broke its beam, when it broke yours, and how predictable your strafing was.
+A Lightning Gun duel trainer for Quake Live players. You fight a bot that strafes, dodges your beam like a real player and shoots back. After each round you can see when you broke its beam, when it broke yours, and how predictable your strafing was.
 
-Movement, tick rate (125 Hz), LG fire rate and mouse sensitivity match Quake Live.
+Movement and jumping, tick rate (125 Hz), LG fire rate and mouse sensitivity match Quake Live, plus the mid-air double jump from x76-style servers.
 
 ![Main menu](screenshots/menu.png)
 
@@ -29,10 +29,12 @@ You move and aim; the bot strafes, dodges when your beam lands and shoots back. 
 
 | | |
 |---|---|
-| **Nobody** | Timed rounds. Results after every round. |
 | **Both** | A run of rounds. Each one ends on a kill or the time limit. |
 | **Bot only** | You refill at 0 HP; rounds end when the bot dies. |
 | **You only** | The bot refills at 0 HP; rounds end when you die. |
+| **Nobody** | Timed rounds. Results after every round. |
+
+If you fall off the arena, the round pauses until you're back: nobody can hit, and it doesn't count.
 
 ![Duel on Thunderstruck](screenshots/duel.png)
 
@@ -44,13 +46,13 @@ Auto-movement strafes for you and you only aim.
 
 ### Bots
 
-Six presets from **Very easy** to **GOD**. Your best rating is kept for each one. The **custom bot editor** sets reaction time, turn speed, prediction, dodge timing, strafe rhythm and more. Bots can be exported and imported as a text code. Custom bots are unrated.
+Six presets from **Very easy** to **GOD**. They react like human players; the harder ones aim and dodge better. Your best rating is kept for each one. The **custom bot editor** sets reaction time, turn speed, prediction, dodge timing, strafe rhythm and more. Bots can be exported and imported as a text code. Custom bots are unrated.
 
 ![Custom bot editor](screenshots/bot-editor.png)
 
 ## After each round
 
-**Results** give you a rating, your LG edge (your accuracy minus the bot's), a dodge score compared with the bot's reference, and a suggestion for the next round.
+**Results** give you a rating, your LG edge (your accuracy minus the bot's), a 0–100 dodge score for that bot (with a ± margin that narrows the more shots it fired), and a suggestion for the next round.
 
 ![Round results](screenshots/results.png)
 
@@ -64,11 +66,11 @@ Six presets from **Very easy** to **GOD**. Your best rating is kept for each one
 
 ## Settings
 
-- **Mouse and view**: Quake Live sensitivity with a cm/360 readout, FOV in Quake Live's 4:3 convention.
+- **Mouse and view**: Quake Live sensitivity with a cm/360 readout, FOV in Quake Live's 4:3 convention, Quake Live player shadows.
 - **Crosshair**: styles, size, gap, outline, colour, change colour while hitting.
 - **Lightning gun**: Quake Live, QuakeWorld and Team Arena beam styles, beam colours and width.
 - **Audio**: Quake Live hit sounds (and a dozen others), LG and voice volumes.
-- **Enemy model**: model, bright colours per body part, hitbox outline.
+- **Enemy model**: model, bright colours per body part, hitbox outline (also shown in the live preview).
 - **Arena**: lightmaps, vertex lighting or fullbright, overbright, gamma, sky colour and one-click looks taken from published Quake Live configs.
 
 ![Arena settings](screenshots/settings.png)
@@ -77,7 +79,9 @@ Six presets from **Very easy** to **GOD**. Your best rating is kept for each one
 
 | Key | Action |
 |---|---|
-| A / D | Strafe left / right |
+| W A S D | Move |
+| Space | Jump |
+| Ctrl | Crouch |
 | Mouse 1 | Fire |
 | Enter | Start |
 | Esc | Menu / back |
