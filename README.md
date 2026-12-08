@@ -1,99 +1,101 @@
 # Dodge Trainer
 
-A Lightning Gun duel trainer for Quake Live players. You fight a bot that strafes, dodges your beam like a real player and shoots back. After each round you can see when you broke its beam, when it broke yours, and how predictable your strafing was.
+Practise Lightning Gun duels against a bot that strafes and shoots back. After a round, you can see exactly when a turn broke its beam or watch the duel back from the bot's point of view.
 
-Movement and jumping, tick rate (125 Hz), LG fire rate and mouse sensitivity match Quake Live, plus the mid-air double jump from x76-style servers.
+[**Download Dodge Trainer for Windows**](https://github.com/advapi32/DodgeTrainer-Releases/releases/latest) · Windows 10 or 11, 64-bit
 
-![Main menu](screenshots/menu.png)
+![Main menu with the mode, bot difficulty and round rules](screenshots/menu.png)
 
-## Download
+## Install
 
-**[Download the latest installer](https://github.com/advapi32/DodgeTrainer-Releases/releases/latest)**, then run `DodgeTrainer-Setup-x.y.z.exe`.
+Download the `DodgeTrainer-Setup-x.y.z.exe` file from the latest release and run it. It installs for your Windows account without admin rights. If SmartScreen flags the unsigned installer, select **More info**, then **Run anyway**.
 
-- Windows 10 or 11, 64-bit.
-- Installs for your user only, no admin rights needed.
-- Updates itself: the **Updates** button on the start menu checks for new versions and installs them when you quit.
-- Windows may show a SmartScreen warning because the installer isn't code-signed. Click **More info → Run anyway**.
+If you have Quake Live on Steam, Dodge Trainer uses the models, sounds and Thunderstruck map from your own copy. If the main menu says **Quake Live installation not found**, enter the path to the folder containing `baseq3/pak00.pk3` and click **Apply**. You can also play on the built-in Courtyard map with the stand-in model.
 
-### Quake Live (recommended)
+For later versions, open **Updates** in the game's main menu. You can download an update there and have it install when you quit.
 
-If you own Quake Live on Steam, the trainer reads the player models, sounds and the Thunderstruck map from your install. Nothing from Quake Live is included in the download. Without it you get the built-in Courtyard arena and a stand-in model.
+## Playing a round
 
-If Quake Live is installed somewhere Steam doesn't know about, set the `QUAKE_LIVE_DIR` environment variable to its folder.
+In **Duel**, you do the moving and aiming. The bot tries to dodge when your beam lands. Movement, LG fire rate and mouse sensitivity follow Quake Live, and physics runs at 125 Hz. The extra mid-air jump from x76-style servers is on by default. You can turn it off under **Settings > Movement physics**.
 
-## Modes
+Choose **who can die** in the main menu. For a quick practice round with results straight away, pick **Nobody**.
 
-### Duel
-
-You move and aim; the bot strafes, dodges when your beam lands and shoots back. Pick who can die:
-
-| | |
+| Who can die | How the round works |
 |---|---|
-| **Both** | A run of rounds. Each one ends on a kill or the time limit. |
-| **Bot only** | You refill at 0 HP; rounds end when the bot dies. |
-| **You only** | The bot refills at 0 HP; rounds end when you die. |
-| **Nobody** | Timed rounds. Results after every round. |
+| Both | A kill ends the round. If time runs out, remaining HP decides it. |
+| Bot only | Your health refills at zero. Kill the bot to win. |
+| You only | The bot's health refills at zero. The round ends if you die. |
+| Nobody | Both players' health refills at zero. Play until the timer ends, then review the round. |
 
-If you fall off the arena, the round pauses until you're back: nobody can hit, and it doesn't count.
+In either one-sided mode, damage dealt decides the round if time runs out. If you fall off the arena, the clock and scoring pause until you get back.
 
-![Duel on Thunderstruck](screenshots/duel.png)
+![Lightning Gun duel on Thunderstruck](screenshots/duel.png)
 
-### Tracking
-
-Auto-movement strafes for you and you only aim.
+In **Tracking**, the trainer strafes for you. You aim and fire while the bot moves around you.
 
 ![Tracking mode](screenshots/tracking.png)
 
-### Bots
+### Choosing a bot
 
-Six presets from **Very easy** to **GOD**. They react like human players; the harder ones aim and dodge better. Your best rating is kept for each one. The **custom bot editor** sets reaction time, turn speed, prediction, dodge timing, strafe rhythm and more. Bots can be exported and imported as a text code. Custom bots are unrated.
+There are six difficulties, from **Very easy** to **GOD**, each with its own best rating. If you fall into a steady A/D rhythm, the bot can start anticipating your turns. It can also recognise when you mirror its movement and make a catch-up flick when its aim falls behind.
+
+The **custom bot editor** lets you change how quickly the bot reacts and turns, how far it leads its aim and how it times its own strafes. You can share a custom bot by copying its text code. Custom rounds are unrated.
 
 ![Custom bot editor](screenshots/bot-editor.png)
 
-## After each round
+## Reading your results
 
-**Results** give you a rating, your LG edge (your accuracy minus the bot's), a 0–100 dodge score for that bot (with a ± margin that narrows the more shots it fired), and a suggestion for the next round.
+**LG edge** is your accuracy minus the bot's. If you hit 41% and the bot hits 47%, your edge is −6 percentage points. **Dodge score** rates your movement out of 100 against that difficulty's reference. Those numbers sit alongside your round rating.
 
-![Round results](screenshots/results.png)
+**Dodge habits** looks at how long you hold each strafe, when you turn after the beam lands and how regularly you change direction. If one habit stands out across recent rounds, **Focus next round** picks it out. For example, it can show how often the bot hit you once you held a strafe long enough for it to catch up.
 
-**Analyze** (Tab) opens a top-down replay, an accuracy graph and a strafe timeline. You can step through key moments (clean reversals, beam breaks) and replay them at ¼ speed.
+![Round results with dodge habits and a focus for the next round](screenshots/results.png)
 
-![Analysis](screenshots/analysis.png)
+Press **Tab** for **Analyze**. The chart shows when the bot hit you during your strafes. Pick a marked turn on the timeline to see which keys you held and when the beam lost contact. Press **Space** to play that moment at quarter speed.
 
-**Full breakdown** (D) lists every number: beam breaks, time to get back on target, strafe rhythm, reaction times. **Export as text** copies the whole round, including a tick-by-tick timeline.
+Press **V** for the 3D replay. Switch between your view and the bot's to see the same exchange from both sides. The replay shows both players' LG accuracy.
 
-![Full breakdown](screenshots/breakdown.png)
+![Round analysis with the top-down replay and strafe timeline](screenshots/analysis.png)
+
+From Analyze, press **D** for the **Full breakdown**, including beam breaks, time back on target and strafe timing. **Export as text** copies the round summary and tick-by-tick timeline to your clipboard.
+
+![Full round breakdown](screenshots/breakdown.png)
 
 ## Settings
 
-- **Mouse and view**: Quake Live sensitivity with a cm/360 readout, FOV in Quake Live's 4:3 convention, Quake Live player shadows.
-- **Crosshair**: styles, size, gap, outline, colour, change colour while hitting.
-- **Lightning gun**: Quake Live, QuakeWorld and Team Arena beam styles, beam colours and width.
-- **Audio**: Quake Live hit sounds (and a dozen others), LG and voice volumes.
-- **Enemy model**: model, bright colours per body part, hitbox outline (also shown in the live preview).
-- **Arena**: lightmaps, vertex lighting or fullbright, overbright, gamma, sky colour and one-click looks taken from published Quake Live configs.
+Open settings with **F1**.
 
-![Arena settings](screenshots/settings.png)
+- **Mouse and View** let you enter your Quake Live sensitivity, check your cm/360 and use Quake Live's 4:3 FOV convention. View also has player shadows and a separate menu FPS cap.
+- **Crosshair and Lightning Gun** let you set the crosshair size, gap, outline and hit colour, then choose the beam width, colour and style. Beam styles include Quake Live, QuakeWorld and Team Arena.
+- **Model** lets you pick an opponent model, colour the head, torso and legs separately, and preview the hitbox outline.
+- **Arena** shows a live preview as you change the lighting, gamma and map colours. Pick a look from a published Quake Live config or adjust it yourself.
+- **Audio** has hit sounds, including Quake Live's, and separate volume controls for the LG and voices.
+- **HUD** includes a live readout of the bot's aim and your dodging.
 
-## Keys
+![Arena lighting and colour settings](screenshots/settings.png)
 
-| Key | Action |
+## Default keys
+
+| Key | In game |
 |---|---|
 | W A S D | Move |
-| Space | Jump |
-| Ctrl | Crouch |
+| Space / Ctrl | Jump / crouch |
 | Mouse 1 | Fire |
-| Enter | Start |
-| Esc | Menu / back |
-| F1 | Settings |
-| F2 | Switch Duel / Tracking |
-| F11 | Fullscreen |
-| R | Restart the round |
-| Tab | Results ↔ analysis |
-| D | Full breakdown (in analysis) |
+| Enter | Start from the menu |
+| Esc | Open the menu or go back |
+| F1 / F2 | Open settings / switch between Duel and Tracking |
+| F11 | Toggle fullscreen |
+| R | Restart the current round or play again from results |
+
+| Key | Reviewing a round |
+|---|---|
+| Tab | Switch between Results and Analyze |
+| V | Watch the 3D replay |
+| E | Export the round as text |
+| D | Open the full breakdown in Analyze |
+| Left / Right arrow | Select the previous or next moment in Analyze |
 | Space | Replay the selected moment |
-| ← / → | Previous / next moment |
 
 ## Uninstall
 
-Windows **Settings → Apps → Installed apps → Dodge Trainer → Uninstall**, or *Uninstall Dodge Trainer* in the Start menu.
+Choose **Uninstall Dodge Trainer** in the Windows Start menu, or find **Dodge Trainer** under **Apps** in Windows Settings and select **Uninstall**.
