@@ -1,0 +1,74 @@
+Dodge Trainer — End User License Agreement
+
+Copyright (c) 2026 the author. All rights reserved.
+
+1. Ownership
+Dodge Trainer, including its source code, bot models, tuning data, documentation
+and all other materials (together, "the Software"), is owned by its author, except
+for the third-party components listed in section 4. The Software is licensed, not
+sold.
+
+2. Permitted use
+You may download, install and run the Software on computers you own or control,
+for your own personal, non-commercial practice and entertainment. You may also
+stream, record and share videos and screenshots of your own play, including on
+channels that earn money. This license is free of charge, non-exclusive and
+non-transferable.
+
+3. Restrictions
+You may not:
+  a) copy the Software, except to install and run it as allowed in section 2, or
+     distribute, publish, sublicense, sell, rent or lease it, or make it available
+     to others over a network or otherwise. Others can download it from the
+     author's official release page;
+  b) modify, adapt, translate or create derivative works of the Software;
+  c) reverse engineer, decompile or disassemble the Software, or attempt to
+     recover its source code, except where applicable law expressly permits this
+     despite this restriction;
+  d) remove, alter or obscure any copyright, license or attribution notice;
+  e) use the Software or its output for commercial purposes, including as part of
+     a paid service, coaching product or training course, without written
+     permission from the author. Streaming and recording your own play, as allowed
+     in section 2, is not a commercial purpose under this clause;
+  f) circumvent any license, update or integrity check built into the Software.
+
+4. Quake Live and third-party components
+Dodge Trainer does not include Quake Live assets. When you choose to use them, it
+reads them from your own copy of Quake Live. Quake Live and its assets remain the
+property of their respective owners. This Agreement gives you no rights in them.
+
+Dodge Trainer is built with the Godot Engine (MIT License) and uses the Barlow
+fonts (SIL Open Font License). Those components are covered by their own
+licenses, included in the "licenses" folder of the installation, not by this
+Agreement.
+
+5. Updates
+The Software may check for and install updates. Updates are subject to this
+Agreement, and the author may change or replace the Software at any time.
+
+6. No warranty
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE AUTHOR DOES NOT WARRANT THAT THE
+SOFTWARE WILL BE ERROR-FREE OR THAT ITS BOT BEHAVIOR OR RATINGS REFLECT ANY
+PARTICULAR SKILL OR RESULT.
+
+7. Limitation of liability
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE AUTHOR IS NOT LIABLE FOR ANY DIRECT,
+INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OF OR
+INABILITY TO USE THE SOFTWARE, EVEN IF ADVISED OF THEIR POSSIBILITY. THE AUTHOR'S
+TOTAL LIABILITY SHALL NOT EXCEED THE AMOUNT YOU PAID FOR THE SOFTWARE (WHICH MAY
+BE ZERO).
+
+8. Termination
+This Agreement ends automatically if you breach it. On termination, you must stop
+using the Software and delete all copies in your possession.
+
+9. Governing law
+This Agreement is governed by the laws of the jurisdiction in which the author
+resides, excluding its conflict-of-law rules. Mandatory consumer protections in
+your own jurisdiction are not affected.
+
+10. Entire agreement
+This Agreement is the entire agreement between you and the author about the
+Software and replaces any earlier understanding on the subject.

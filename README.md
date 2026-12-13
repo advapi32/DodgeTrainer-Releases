@@ -1,6 +1,6 @@
 # Dodge Trainer
 
-Practise Lightning Gun duels against a bot that strafes and shoots back. After a round, you can see exactly when a turn broke its beam or watch the duel back from the bot's point of view.
+Practice Lightning Gun duels against a bot that strafes and shoots back. After a round, see when a turn broke its beam, or watch the duel again from the bot's point of view.
 
 > **Early development.** The bots are still being tuned, so some movement patterns may beat them more easily than they should. If you find one, a round export (**E** on the results screen) helps us fix it.
 
@@ -18,7 +18,7 @@ When a new version is out, the game asks on the main menu whether you want to up
 
 ## Playing a round
 
-In **Duel**, you do the moving and aiming. The bot tries to dodge when your beam lands. Movement, LG fire rate and mouse sensitivity follow Quake Live, and physics runs at 125 Hz. The extra mid-air jump from x76-style servers is on by default. You can turn it off under **Settings > Movement physics**.
+In **Duel**, you move and aim while the bot dodges your beam and shoots back. Movement, LG fire rate and mouse sensitivity work as in Quake Live, with physics at 125 Hz, and your shots hit where you see the bot on your screen. The extra mid-air jump from x76-style servers is on by default. You can turn it off under **Settings > Movement physics**.
 
 Choose **who can die** in the main menu. For a quick practice round with results straight away, pick **Nobody**.
 
@@ -31,7 +31,7 @@ Choose **who can die** in the main menu. For a quick practice round with results
 
 In either one-sided mode, damage dealt decides the round if time runs out. If you fall off the arena, the clock and scoring pause until you get back.
 
-The HUD shows which bot you're facing under the round timer and the game version in the bottom-left corner, so a clip shows both.
+The HUD shows which bot you're facing under the round timer, and the game version in the bottom-left corner, so your clips show both.
 
 ![Lightning Gun duel on Thunderstruck](screenshots/duel.png)
 
@@ -41,33 +41,37 @@ In **Tracking**, the trainer strafes for you. You aim and fire while the bot mov
 
 ### Choosing a bot
 
-There are six difficulties, from **Very easy** to **GOD**, each with its own best rating. The bots' aim and dodging are tuned on real Quake Live demos and recorded rounds, and each preset is harder than the one below it against every kind of movement we measured.
+There are six difficulties, from **Very easy** to **GOD**, each with its own best rating. The bots' aim and dodging are tuned on real Quake Live demos and recorded rounds. Each difficulty is harder than the one below it against every movement style we tested.
 
 The bots play off what you do:
 
-- **Steady rhythm:** if you fall into a steady A/D rhythm, the bot can start anticipating your turns. When its aim falls behind, it makes a catch-up flick.
-- **A/D spam:** stronger bots hold their crosshair on the middle of in-place spam instead of chasing every tap, so spamming costs you more the higher you go.
-- **Mirroring:** if you mirror the bot's strafes and out-aim it, it notices and changes things up. It may turn early, step in or out, or hold its next strafe longer. Stronger bots notice sooner and break the mirror better; weaker ones mostly vary their timing a little. Its aim also follows you when you move with it.
+- **Steady rhythm:** if you strafe in a steady A/D rhythm, the bot starts predicting your turns. When its aim falls behind, it flicks to catch up.
+- **A/D spam:** stronger bots aim at the middle of in-place A/D spam instead of chasing every tap, so spamming works less the higher you go.
+- **Mirroring:** if you strafe the same way as the bot, you barely move on its screen, and it locks its aim onto you within a fraction of a second, like a Quake Live player would. Stronger bots lock on harder. If you still out-aim it, it changes things up: it may turn early, step in or out, or hold its next strafe longer.
+- **Strafes:** bots vary how long they strafe and turn based on how much room they have, so they don't keep turning at the same spot. Most of their turns include a short pause between A and D, like a player switching keys.
 
-The **custom bot editor** lets you change how quickly the bot reacts and turns, how far it leads its aim and how it times its own strafes. You can share a custom bot by copying its text code. Custom rounds are unrated.
+The **custom bot editor** lets you change how quickly the bot reacts and turns, how far it leads its aim, how it dodges and how it times its own strafes. You can share a custom bot by copying its text code. Custom rounds are unrated.
 
 ![Custom bot editor](screenshots/bot-editor.png)
 
 ## Reading your results
 
-**LG edge** is your accuracy minus the bot's. If you hit 41% and the bot hits 47%, your edge is −6 percentage points. **Dodge score** rates your movement out of 100. 50 means the bot hit you as often as it hits a human-like reference strafer, and the same movement scores about the same on every difficulty. Short rounds count for less, so one lucky round can't swing it far. The dodge score is still experimental. Those numbers sit alongside your round rating.
+Each round gets a rating, plus two numbers:
 
-**Dodge habits** looks at how long you hold each strafe, when you turn after the beam lands and how regularly you change direction. If one habit stands out across recent rounds, **Focus next round** picks it out. For example, it can show how often the bot hit you once you held a strafe long enough for it to catch up.
+- **LG edge:** your accuracy minus the bot's. If you hit 41% and the bot hits 47%, your edge is −6.
+- **Dodge score** (experimental): how well you avoided the beam, out of 100. 50 means the bot hit you as often as it hits a typical human player. The same movement scores about the same on every difficulty, and short rounds count for less, so one lucky round can't swing it far.
 
-![Round results with dodge habits and a focus for the next round](screenshots/results.png)
+**Round review** says what decided the round. If the same situation keeps costing you over several rounds, it names it as your weak spot. **Trade** shows who dealt more damage, where the round was won or lost (for example, during strafes of 450 ms or more), and how often you hit the bot within 250 ms of its turns.
 
-Press **Tab** for **Analyze**. The chart shows when the bot hit you during your strafes. Pick a marked turn on the timeline to see which keys you held and when the beam lost contact. Press **Space** to play that moment at quarter speed.
+![Round results with the round review, trade, dodge and aim](screenshots/results.png)
 
-Press **V** for the 3D replay. Switch between your view and the bot's to see the same exchange from both sides. The replay shows both players' LG accuracy.
+Press **Tab** for **Analyze**. **Exchanges** breaks the round into situations, such as direction changes, crossing, moving together and mirroring, and shows both players' accuracy and who came out ahead on damage in each. Click a situation to jump to its longest stretch in the timeline and replay. **Biggest swings** lists where you gained or lost the most. Use the arrow keys to step through the key exchanges, and **Space** to loop one at quarter speed.
 
-![Round analysis with the top-down replay and strafe timeline](screenshots/analysis.png)
+Press **V** for the 3D replay. Switch between your view and the bot's to see the same moment from both sides, with both players' LG accuracy.
 
-From Analyze, press **D** for the **Full breakdown**, including beam breaks, time back on target and strafe timing. **Export as text** copies the round summary and tick-by-tick timeline to your clipboard.
+![Round analysis with exchanges, the top-down replay and the timeline](screenshots/analysis.png)
+
+From Analyze, press **D** for the **Full breakdown**: beam breaks, how fast each player got back on target, and strafe timing. **Export as text** (**E**) copies the round summary and tick-by-tick timeline to your clipboard and saves it as a file.
 
 ![Full round breakdown](screenshots/breakdown.png)
 
@@ -75,14 +79,20 @@ From Analyze, press **D** for the **Full breakdown**, including beam breaks, tim
 
 Open settings with **F1**.
 
-- **Mouse and View** let you enter your Quake Live sensitivity, check your cm/360 and use Quake Live's 4:3 FOV convention. View also has player shadows and a separate menu FPS cap.
-- **Crosshair and Lightning Gun** let you set the crosshair size, gap, outline and hit colour, then choose the beam width, colour and style. Beam styles include Quake Live, QuakeWorld and Team Arena.
-- **Model** lets you pick an opponent model, colour the head, torso and legs separately, and preview the hitbox outline.
-- **Arena** shows a live preview as you change the lighting, gamma and map colours. Pick a look from a published Quake Live config or adjust it yourself.
+- **Mouse and View** let you enter your Quake Live sensitivity, check your cm/360 and set your FOV the way Quake Live does (4:3). View also has UI scale, player shadows, and FPS caps for the menu and for when the game is in the background.
+- **Crosshair and Lightning Gun** let you set the crosshair size, gap, outline and hit color, then choose the beam width, color and style. Beam styles include Quake Live, QuakeWorld and Team Arena.
+- **Model** lets you pick the opponent's model and style, color its head, torso and legs separately, set its outline, and show its hitbox.
+- **Arena** shows a live preview as you change the lighting, sky, fog and map colors. Pick a ready-made look, use the look from a published Quake Live config, or set it up yourself.
 - **Audio** has hit sounds, including Quake Live's, and separate volume controls for the LG and voices.
-- **HUD** includes a live readout of the bot's aim and your dodging.
+- **HUD** can show live readouts of the bot's aim and your dodging.
 
-![Arena lighting and colour settings](screenshots/settings.png)
+![Arena settings with the live preview and ready-made looks](screenshots/settings.png)
+
+The ready-made looks come in two sets: competitive (Graphite, Neutral, Chalk, Pitch Black, Outline) and atmospheric (Ember, First Snow, Kiln, Moonrise, Foundry). One of the skies is an animated lightning storm.
+
+![Six of the arena looks: Graphite, Chalk, Pitch Black, Ember, Moonrise and First Snow](screenshots/arena-looks.png)
+
+![Opponent model styles: Quake Live, Cartoon, Sticker, Cel shaded, Auto contrast, Rim glow, Neon grid and Ghost](screenshots/model-styles.png)
 
 ## Default keys
 
@@ -103,8 +113,8 @@ Open settings with **F1**.
 | V | Watch the 3D replay |
 | E | Export the round as text |
 | D | Open the full breakdown in Analyze |
-| Left / Right arrow | Select the previous or next moment in Analyze |
-| Space | Replay the selected moment |
+| Left / Right arrow | Step through the key exchanges in Analyze |
+| Space | Loop the selected exchange at quarter speed |
 
 ## Uninstall
 
