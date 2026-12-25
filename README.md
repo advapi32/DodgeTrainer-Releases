@@ -9,7 +9,7 @@ Practice Lightning Gun duels against a bot that strafes, dodges and shoots back 
 - **Complete on its own:** eight fighters, four maps, weapon and sounds are built in.
 - **More with Quake Live:** if it's installed, you can also pick all 26 of its player models and fight on Thunderstruck.
 - **Arenas you can restyle:** northern lights, rain, snow, a thunderstorm, or bare dark walls if you only want to see the bot.
-- **Round analysis:** find out which situations cost you damage.
+- **Round analysis:** see which situations you win, which ones cost you, and watch them again.
 
 > **Early development.** The bots are still being tuned, so some movement patterns may beat them more easily than they should. If you find one, a round export (**E** on the results screen) helps us fix it.
 
@@ -19,25 +19,38 @@ Practice Lightning Gun duels against a bot that strafes, dodges and shoots back 
 
 Download the `DodgeTrainer-Setup-x.y.z.exe` file from the latest release and run it. It installs for your Windows account without admin rights. If SmartScreen flags the unsigned installer, select **More info**, then **Run anyway**.
 
-When a new version is out, the main menu asks whether you want to update. Choose **Later** to keep playing; the **Updates** button stays highlighted until you install it.
+When a new version is out, the main menu asks whether you want to update. Choose **Later** to keep playing. The update stays available at the bottom left of the menu.
+
+### First launch
+
+The first time you start the game, one page asks for the things that matter most: sensitivity, FOV, graphics, fighter and arena.
+
+- **If Quake Live is installed,** your sensitivity, FOV and keys are taken from there.
+- **If you play another game,** pick it and enter your sensitivity from there. It's converted for Counter-Strike 2, Apex Legends, Valorant and Overwatch 2. For any other game, enter your cm/360.
+
+![The first-launch page with mouse, graphics, fighter and arena](screenshots/first-launch.png)
 
 ### With Quake Live
 
-You don't need Quake Live. If you have it on Steam, you also get all 26 of its player models, from Keel and Anarki to Visor and Xaero, plus its lightning gun, sounds and the Thunderstruck map with three different areas to fight in. Everything is loaded from your own copy. If the game doesn't find it by itself, the main menu shows a **Have Quake Live?** box: enter the path to the folder containing `baseq3/pak00.pk3` and click **Apply**.
+You don't need Quake Live. If you have it on Steam, you also get all 26 of its player models, from Keel and Anarki to Visor and Xaero, plus its lightning gun, sounds and the Thunderstruck map with three different areas to fight in. Everything is loaded from your own copy.
+
+The game looks for Quake Live every time it starts, so you can also install it later. If it isn't found, choose **Add Quake Live** at the bottom left of the main menu and enter the folder that contains `baseq3/pak00.pk3`.
 
 ## Playing a round
 
-![Main menu with the bot difficulty and round rules](screenshots/menu.png)
+![The main menu: Nyx in the Sunken temple, with the difficulty and the rules of the run](screenshots/menu.png)
 
-You move and aim while the bot dodges your beam and shoots back. Movement, fire rate and mouse sensitivity work as in Quake Live, and your shots hit where you see the bot on your screen. The extra mid-air jump from x76-style servers is on by default. You can turn it off under **Settings > Movement physics**.
+Pick your opponent with the arrow keys and press **Enter**. Fighter, arena and rules are on the right.
 
-Choose **who can die** in the main menu. For a quick practice round with results straight away, pick **Nobody**.
+You move and aim while the bot dodges your beam and shoots back. Movement, fire rate and mouse sensitivity work as in Quake Live, and your shots hit where you see the bot on your screen. The extra mid-air jump from x76-style servers is on by default. You can turn it off under **Settings > Rules**.
+
+Choose **Who can die** in the main menu. For a quick practice round with results straight away, pick **Nobody**.
 
 | Who can die | How the round works |
 |---|---|
 | Both | A kill ends the round. If time runs out, remaining HP decides it. |
-| Bot only | Your health refills at zero. Kill the bot to win. |
-| You only | The bot's health refills at zero. The round ends if you die. |
+| Only the bot | Your health refills at zero. Kill the bot to win. |
+| Only you | The bot's health refills at zero. The round ends if you die. |
 | Nobody | Both players' health refills at zero. Play until the timer ends, then review the round. |
 
 In either one-sided mode, damage dealt decides the round if time runs out. If you fall off the arena, the round pauses until you get back.
@@ -55,30 +68,37 @@ The bots react to how you move:
 - **Mirroring:** strafe the same way as the bot and you barely move on its screen, so it locks on, faster the stronger it is. If you still out-aim it, it turns early, changes the distance or holds its next strafe longer.
 - **Their own strafes** vary in length and depend on the room they have, so they don't keep turning at the same spot.
 
-The **custom bot editor** lets you change how the bot reacts, aims, dodges and strafes. You can share a custom bot by copying its text code. Custom rounds are unrated.
+With **Custom bot** you decide how it aims, dodges and moves. Start from any difficulty and change what you like. **Copy code** lets you share it with others. Custom rounds are unrated.
 
-![Custom bot editor](screenshots/bot-editor.png)
+![The custom bot page with its aim settings](screenshots/bot-editor.png)
 
 ## Reading your results
 
-Each round gets a rating, plus two numbers:
+After a round you see your rating, both players' accuracy over time and the one situation that **cost you the most**. **Watch it** shows you that moment. If the same situation keeps costing you over several rounds, it's named as your weak spot.
 
 - **LG edge:** your accuracy minus the bot's. If you hit 41% and the bot hits 47%, your edge is −6.
-- **Dodge score** (experimental): how well you avoided the beam, out of 100. 50 means the bot hit you as often as it hits a typical human player. The same movement scores about the same on every difficulty.
+- **Dodging** (experimental): how well you avoided the beam, out of 100. 50 means the bot hit you as often as it hits a typical human player. The same movement scores about the same on every difficulty.
+- **Its turns answered:** how often you hit the bot within 250 ms after it changed direction.
 
-**Round review** says what decided the round. If the same situation keeps costing you over several rounds, it names it as your weak spot. **Trade** shows who dealt more damage, where the round was won or lost (for example, during strafes of 450 ms or more), and how often you hit the bot within 250 ms of its turns.
+![Round results with the rating, both accuracies and what cost the most](screenshots/results.png)
 
-![Round results with the round review, trade, dodge and aim](screenshots/results.png)
+### Analyze
 
-Press **Tab** for **Analyze**. **Exchanges** splits the round into situations, such as direction changes, crossing and mirroring, and shows both players' accuracy and who came out ahead in each. Click one to jump to it in the timeline and replay. **Biggest swings** lists where you gained or lost the most. Step through the key exchanges with the arrow keys, and loop one at quarter speed with **Space**.
+Press **Tab** for **Analyze**. It splits the round into situations, such as crossing each other, strafing the same way or right after a turn, and shows both players' accuracy in each. Click one to watch it.
 
-Press **V** for the 3D replay. Switch between your view and the bot's to see the same moment from both sides, with both players' LG accuracy.
+![Analyze: every situation with both players' accuracy and the edge](screenshots/analysis.png)
 
-![Round analysis with exchanges, the top-down replay and the timeline](screenshots/analysis.png)
+The **2D replay** shows the fight from above, with a curve of who was ahead. Step through the marked moments with the arrow keys, and loop one in slow motion with **Space**.
 
-From Analyze, press **D** for the **Full breakdown**: beam breaks, how fast each player got back on target, and strafe timing. **Export as text** (**E**) copies the round summary and tick-by-tick timeline to your clipboard and saves it as a file.
+![The 2D replay with both players' paths and the curve of who was ahead](screenshots/replay-2d.png)
 
-![Full round breakdown](screenshots/breakdown.png)
+**All numbers** (**D**) lists the rest: how often each player lost the target, how fast they got back on it, and strafe timing. **Export** (**E**) copies the round summary and tick-by-tick timeline to your clipboard and saves it as a file.
+
+### 3D replay
+
+Press **V** to watch the round again through your eyes or the bot's, or fly around freely. Both accuracies run along, and the timeline shows every hit.
+
+![The 3D replay through the player's eyes](screenshots/replay-3d.png)
 
 ## Fighters, arenas and styles
 
@@ -98,22 +118,25 @@ Start from a ready-made look, or mix your own from 14 skies, the light, the wall
 
 ![Nine arena looks: Northern Lights, Nightfall with rain, First Snow, Kiln, After Rain, Overgrown, Ember, Clear Day and Moonrise](screenshots/arena-looks-0.4.png)
 
-**15 model styles** change how the bot is drawn, from the normal skin to Sticker, Thermal, Blacklight or Nebula. You choose the colors and the outline, and most effects can be animated.
+**15 model styles** change how the bot is drawn, from the normal skin to Sticker, Thermal, Blacklight or Nebula. You choose the colors, or pick one of 20 ready-made ones, and most effects can be animated.
 
 ![All 15 model styles](screenshots/model-styles-0.4.png)
 
+![The Fighter page with styles, colors and the live fighter](screenshots/fighter-settings.png)
+
 ## Settings
 
-Open settings with **F1**. Most pages show a live preview of what you change.
+Open settings with **F1**. Most pages show what you change right away, and **Find a setting** searches all of them. Right-click a setting to reset it.
 
-- **Mouse and View:** enter your Quake Live sensitivity, check your cm/360 and set your FOV the way Quake Live does (4:3).
+- **Controls:** your Quake Live sensitivity or your cm/360, and all keys.
+- **Video:** FOV the way Quake Live does it (4:3), and graphics presets from Low to Ultra, or set each option yourself.
+- **Audio:** 34 hit sounds, with separate volumes for hits, the lightning gun and voices.
 - **Crosshair and Lightning gun:** crosshair shape, size and hit color, plus beam style, width and color.
-- **Model and Arena:** everything shown above.
 - **HUD:** five fonts, a health bar in seven designs, FPS with 1% low, and live readouts of the bot's aim and your dodging.
-- **Audio:** 34 hit sounds, with separate volumes for the hit sound, the lightning gun and voices.
-- **Video:** presets from Low to Ultra, or set each option yourself.
+- **Fighter and Arena look:** everything shown above.
+- **Rules:** beam damage, health, round length and movement.
 
-![Arena settings with the live preview and ready-made looks](screenshots/settings.png)
+![The Arena look page with its ready-made looks and the live arena](screenshots/settings.png)
 
 ## Default keys
 
@@ -130,12 +153,12 @@ Open settings with **F1**. Most pages show a live preview of what you change.
 
 | Key | Reviewing a round |
 |---|---|
-| Tab | Switch between Results and Analyze |
-| V | Watch the 3D replay |
+| Tab | Switch between results and Analyze |
+| V | Watch the 3D replay, and switch its view |
 | E | Export the round as text |
-| D | Open the full breakdown in Analyze |
-| Left / Right arrow | Step through the key exchanges in Analyze |
-| Space | Loop the selected exchange at quarter speed |
+| D | Open All numbers in Analyze |
+| Left / Right arrow | Step through the marked moments in Analyze, or a second in the 3D replay |
+| Space | Loop the moment in slow motion in Analyze, or pause the 3D replay |
 
 ## Uninstall
 
