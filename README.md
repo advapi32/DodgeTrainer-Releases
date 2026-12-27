@@ -134,7 +134,7 @@ Open settings with **F1**. Most pages show what you change right away, and **Fin
 - **Crosshair and Lightning gun:** crosshair shape, size and hit color, plus beam style, width and color.
 - **HUD:** five fonts, a health bar in seven designs, FPS with 1% low, and live readouts of the bot's aim and your dodging.
 - **Fighter and Arena look:** everything shown above.
-- **Rules:** beam damage, health, round length and movement.
+- **Rules:** beam damage, health, healing and jumping. Movement physics under Advanced.
 
 ![The Arena look page with its ready-made looks and the live arena](screenshots/settings.png)
 
